@@ -20,7 +20,7 @@ import re
 import shutil
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Any
+from typing import Any, cast
 
 from content.models import Hint, Solution, Task, TestCase
 from content.services import (
@@ -31,9 +31,11 @@ from content.services import (
     task_of_the_day,
 )
 from django.conf import settings
+from django.contrib.staticfiles.storage import StaticFilesStorage, staticfiles_storage
 from django.core.management.base import BaseCommand, CommandError
 from django.db.models import Prefetch
 from django.template.loader import render_to_string
+from django.utils.functional import LazyObject
 
 from web.i18n import tr
 
@@ -89,6 +91,16 @@ def _hints_for(task: Task) -> list[dict[str, Any]]:
     ]
 
 
+def _use_plain_static_storage() -> None:
+    """Ссылаться на исходные файлы, а не на хэши manifest-хранилища.
+
+    При DEBUG=0 Django включает ManifestStaticFilesStorage, который требует
+    предварительного collectstatic. Демо копирует `backend/static` как есть,
+    поэтому имена в HTML должны совпадать с именами файлов.
+    """
+    cast(LazyObject[Any], staticfiles_storage)._wrapped = StaticFilesStorage()
+
+
 def _page_like() -> SimpleNamespace:
     """Заглушка страницы пагинатора: в демо выводим все задачи сразу."""
     return SimpleNamespace(
@@ -124,6 +136,7 @@ class Command(BaseCommand):
         )
 
     def handle(self, *args: Any, **options: Any) -> None:
+        _use_plain_static_storage()
         output = Path(options["output"])
         if not output.is_absolute():
             output = Path(settings.PROJECT_DIR) / output
