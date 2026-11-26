@@ -1,5 +1,5 @@
 [project]
-name = "abramyan-trainer"
+name = "abramyan-training"
 version = "0.1.0"
 description = "Python trainer based on M. E. Abramyan's programming task book"
 requires-python = ">=3.12"

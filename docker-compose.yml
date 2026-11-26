@@ -1,10 +1,10 @@
-name: abramyan-trainer
+name: abramyan-training
 
 x-backend: &backend
   build:
     context: .
     dockerfile: backend/Dockerfile
-  image: abramyan-trainer-backend:latest
+  image: abramyan-training-backend:latest
   env_file: [.env]
   environment:
     DJANGO_SETTINGS_MODULE: config.settings
