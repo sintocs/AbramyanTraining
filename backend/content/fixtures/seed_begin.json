@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "section": {
+    "code": "Begin",
+    "slug": "begin",
+    "order": 1,
+    "title_ru": "Ввод и вывод, арифметика",
+    "title_en": "Input, output, arithmetic",
+    "theory_ru": "Программа читает данные из стандартного ввода и печатает результат в стандартный вывод.\n\n**Полезно**\n\n- `input()` читает одну строку.\n- `map(int, input().split())` превращает строку с числами в целые числа.\n- `print(a, b)` выводит значения через пробел.\n\nПроверка сравнивает вывод, игнорируя лишние пробелы и переводы строк, но порядок и сами значения должны совпадать.",
+    "theory_en": "A program reads data from standard input and prints the result to standard output.\n\n**Useful**\n\n- `input()` reads one line.\n- `map(int, input().split())` turns a line of numbers into integers.\n- `print(a, b)` prints values separated by a space.\n\nThe checker compares output ignoring extra whitespace and line breaks, but values and their order must match."
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "slug": "begin-1-sum",
+      "difficulty": 1,
+      "tags": ["io", "arithmetic"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Сумма двух чисел",
+          "statement_md": "Считайте два целых числа и выведите их сумму.",
+          "input_spec": "В одной строке два целых числа `a` и `b`, разделённые пробелом.",
+          "output_spec": "Одно целое число — сумма `a + b`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Sum of two numbers",
+          "statement_md": "Read two integers and print their sum.",
+          "input_spec": "A single line with two integers `a` and `b` separated by a space.",
+          "output_spec": "One integer — the sum `a + b`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "3 4\n", "expected_stdout": "7", "is_sample": true},
+        {"index": 2, "stdin": "100 -50\n", "expected_stdout": "50"},
+        {"index": 3, "stdin": "-7 -8\n", "expected_stdout": "-15"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Сначала прочитайте строку целиком, затем разбейте её на два числа."},
+        {"level": 2, "language": "ru", "text_md": "`a, b = map(int, input().split())` — удобный способ прочитать пару чисел."},
+        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(a + b)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "a, b = map(int, input().split())\nprint(a + b)\n",
+          "explanation_md": "Читаем два числа из одной строки и сразу печатаем сумму.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "begin-2-rectangle",
+      "difficulty": 1,
+      "tags": ["arithmetic", "geometry"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Периметр и площадь прямоугольника",
+          "statement_md": "Даны стороны прямоугольника. Выведите его периметр, а затем площадь.",
+          "input_spec": "Два целых положительных числа `a` и `b` — длины сторон.",
+          "output_spec": "Два целых числа через пробел: периметр `2 * (a + b)` и площадь `a * b`.",
+          "constraints": "`1 <= a, b <= 10^6`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Rectangle perimeter and area",
+          "statement_md": "Given the sides of a rectangle, print its perimeter and then its area.",
+          "input_spec": "Two positive integers `a` and `b` — the side lengths.",
+          "output_spec": "Two integers separated by a space: perimeter `2 * (a + b)` and area `a * b`.",
+          "constraints": "`1 <= a, b <= 10^6`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "3 4\n", "expected_stdout": "14 12", "is_sample": true},
+        {"index": 2, "stdin": "1 1\n", "expected_stdout": "4 1"},
+        {"index": 3, "stdin": "10 5\n", "expected_stdout": "30 50"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Периметр — сумма всех сторон, площадь — произведение двух сторон."},
+        {"level": 2, "language": "ru", "text_md": "Выведите два значения через пробел в одном `print`."},
+        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(2 * (a + b), a * b)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "a, b = map(int, input().split())\nprint(2 * (a + b), a * b)\n",
+          "explanation_md": "Периметр и площадь считаются по формулам; `print` разделяет значения пробелом.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "begin-3-swap",
+      "difficulty": 1,
+      "tags": ["io", "variables"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Обмен значений",
+          "statement_md": "Даны два числа. Выведите их в обратном порядке.",
+          "input_spec": "Два целых числа `a` и `b` в одной строке.",
+          "output_spec": "Два числа через пробел: сначала `b`, затем `a`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Swap values",
+          "statement_md": "Given two numbers, print them in reverse order.",
+          "input_spec": "Two integers `a` and `b` on a single line.",
+          "output_spec": "Two numbers separated by a space: first `b`, then `a`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "1 2\n", "expected_stdout": "2 1", "is_sample": true},
+        {"index": 2, "stdin": "10 20\n", "expected_stdout": "20 10"},
+        {"index": 3, "stdin": "-3 7\n", "expected_stdout": "7 -3"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Поменяйте порядок вывода, а не значения переменных."},
+        {"level": 2, "language": "ru", "text_md": "В Python можно обменять значения одной строкой: `a, b = b, a`."},
+        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(b, a)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "a, b = map(int, input().split())\nprint(b, a)\n",
+          "explanation_md": "Печатаем значения в обратном порядке.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "begin-4-square-cube",
+      "difficulty": 1,
+      "tags": ["arithmetic", "powers"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Квадрат и куб числа",
+          "statement_md": "Дано целое число. Выведите его квадрат и куб.",
+          "input_spec": "Одно целое число `n`.",
+          "output_spec": "Два целых числа через пробел: `n * n` и `n * n * n`.",
+          "constraints": "`-1000 <= n <= 1000`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Square and cube",
+          "statement_md": "Given an integer, print its square and cube.",
+          "input_spec": "A single integer `n`.",
+          "output_spec": "Two integers separated by a space: `n * n` and `n * n * n`.",
+          "constraints": "`-1000 <= n <= 1000`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "3\n", "expected_stdout": "9 27", "is_sample": true},
+        {"index": 2, "stdin": "10\n", "expected_stdout": "100 1000"},
+        {"index": 3, "stdin": "0\n", "expected_stdout": "0 0"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Квадрат — число, умноженное само на себя."},
+        {"level": 2, "language": "ru", "text_md": "Можно использовать `n ** 2` и `n ** 3` или обычное умножение."},
+        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n * n, n * n * n)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "n = int(input())\nprint(n * n, n * n * n)\n",
+          "explanation_md": "Умножение проще и быстрее возведения в степень для малых чисел.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "begin-5-abs-diff",
+      "difficulty": 1,
+      "tags": ["arithmetic", "abs"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Модуль разности",
+          "statement_md": "Даны два числа. Выведите модуль их разности.",
+          "input_spec": "Два целых числа `a` и `b` в одной строке.",
+          "output_spec": "Одно целое число — `|a - b|`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Absolute difference",
+          "statement_md": "Given two numbers, print the absolute value of their difference.",
+          "input_spec": "Two integers `a` and `b` on a single line.",
+          "output_spec": "One integer — `|a - b|`.",
+          "constraints": "`-10^9 <= a, b <= 10^9`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "3 10\n", "expected_stdout": "7", "is_sample": true},
+        {"index": 2, "stdin": "10 3\n", "expected_stdout": "7"},
+        {"index": 3, "stdin": "-5 5\n", "expected_stdout": "10"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Разность может быть отрицательной, а модуль — нет."},
+        {"level": 2, "language": "ru", "text_md": "В Python есть встроенная функция `abs`."},
+        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(abs(a - b))\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "a, b = map(int, input().split())\nprint(abs(a - b))\n",
+          "explanation_md": "`abs` возвращает модуль числа.",
+          "is_reference": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}404 — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="container-page py-24 text-center">
+  <p class="font-mono text-sm text-muted">404</p>
+  <h1 class="mt-2 text-2xl font-semibold">{% tr "error.404" %}</h1>
+  <a href="{% url 'web:catalog' %}" class="btn btn-primary mt-6">{% tr "nav.catalog" %}</a>
+</div>
+{% endblock %}

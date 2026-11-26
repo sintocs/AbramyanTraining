@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django
+backend/db.sqlite3
+backend/staticfiles/
+backend/media/
+*.sqlite3
+
+# Инструменты
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+playwright-report/
+test-results/
+
+# Frontend
+frontend/node_modules/
+
+# Секреты и окружение
+.env
+.env.local
+
+# ОС
+.DS_Store
+Thumbs.db

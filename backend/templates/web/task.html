@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% load static ui %}
+{% block title %}{{ task_title }} — {{ APP_NAME }}{% endblock %}
+{% block description %}{{ translation.statement_md|striptags|truncatechars:150 }}{% endblock %}
+
+{% block content %}
+<div class="container-page py-6" x-data="{ tab: 'code' }">
+  <nav class="flex flex-wrap items-center gap-2 text-xs text-muted" aria-label="breadcrumb">
+    <a href="{% url 'web:catalog' %}" class="hover:text-fg">{% tr "nav.catalog" %}</a>
+    <span aria-hidden="true">/</span>
+    <a href="{% url 'web:catalog' %}?section={{ section.slug }}" class="hover:text-fg">{{ section.display_title }}</a>
+    <span aria-hidden="true">/</span>
+    <span class="font-mono">{{ section.code }}{{ task.number }}</span>
+  </nav>
+
+  <header class="mt-3 flex flex-wrap items-start justify-between gap-3">
+    <div class="min-w-0">
+      <h1 class="text-xl font-semibold tracking-tight sm:text-2xl">
+        <span class="font-mono text-muted">{{ section.code }}{{ task.number }}.</span>
+        {{ task_title }}
+      </h1>
+      <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+        {% difficulty_dots task.difficulty %}
+        <span class="badge">{{ section.code }}</span>
+        {% if progress %}
+          <span class="{{ progress.status|status_class }}">{{ progress.status|status_label }}</span>
+        {% endif %}
+        {% for tag in task.tags %}<span class="badge">{{ tag }}</span>{% endfor %}
+        <span class="badge">{% tr "common.attempts" %}: {{ progress.attempts|default:0 }}</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-1.5">
+      {% if prev_task %}
+        <a class="btn btn-sm" href="{{ prev_task.get_absolute_url }}" title="{{ prev_task.display_title }}">←</a>
+      {% endif %}
+      {% if next_task %}
+        <a class="btn btn-sm" href="{{ next_task.get_absolute_url }}" title="{{ next_task.display_title }}">→</a>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="mt-4 flex gap-1 rounded-lg border border-line p-1 lg:hidden" role="tablist">
+    <button type="button" class="btn btn-sm flex-1" :class="tab === 'statement' && 'bg-surface-2'"
+            @click="tab='statement'" role="tab" :aria-selected="tab === 'statement'">
+      {% tr "task.statement" %}
+    </button>
+    <button type="button" class="btn btn-sm flex-1" :class="tab === 'code' && 'bg-surface-2'"
+            @click="tab='code'" role="tab" :aria-selected="tab === 'code'">
+      {% tr "task.editor" %}
+    </button>
+    <button type="button" class="btn btn-sm flex-1" :class="tab === 'results' && 'bg-surface-2'"
+            @click="tab='results'" role="tab" :aria-selected="tab === 'results'">
+      {% tr "task.results" %}
+    </button>
+  </div>
+
+  <div class="mt-4 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+    <!-- Условие -->
+    <section class="card p-5 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto"
+             :class="tab !== 'statement' && 'hidden lg:block'" aria-labelledby="statement-heading">
+      <h2 id="statement-heading" class="text-sm font-semibold uppercase tracking-wide text-muted">
+        {% tr "task.statement" %}
+      </h2>
+
+      <div class="prose-task mt-3">{{ translation.statement_md|md }}</div>
+
+      {% if translation.input_spec %}
+        <h3 class="mt-5 text-sm font-semibold">{% tr "task.input" %}</h3>
+        <div class="prose-task mt-1">{{ translation.input_spec|md }}</div>
+      {% endif %}
+      {% if translation.output_spec %}
+        <h3 class="mt-5 text-sm font-semibold">{% tr "task.output" %}</h3>
+        <div class="prose-task mt-1">{{ translation.output_spec|md }}</div>
+      {% endif %}
+      {% if translation.constraints %}
+        <h3 class="mt-5 text-sm font-semibold">{% tr "task.constraints" %}</h3>
+        <div class="prose-task mt-1">{{ translation.constraints|md }}</div>
+      {% endif %}
+
+      {% if sample_tests %}
+        <h3 class="mt-5 text-sm font-semibold">{% tr "task.examples" %}</h3>
+        <div class="mt-2 space-y-3">
+          {% for test in sample_tests %}
+            <div class="overflow-hidden rounded-lg border border-line">
+              <div class="grid grid-cols-2 divide-x divide-line text-xs">
+                <div>
+                  <p class="border-b border-line bg-surface-2 px-3 py-1.5 text-muted">{% tr "task.stdin" %}</p>
+                  <pre class="code-block !rounded-none !border-0 !bg-transparent">{{ test.stdin|default:"—" }}</pre>
+                </div>
+                <div>
+                  <p class="border-b border-line bg-surface-2 px-3 py-1.5 text-muted">{% tr "task.output" %}</p>
+                  <pre class="code-block !rounded-none !border-0 !bg-transparent">{{ test.expected_stdout }}</pre>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if hints %}
+        <h3 class="mt-6 text-sm font-semibold">{% tr "task.hints" %}</h3>
+        {% if attempts_since_ok >= 3 %}
+          <div class="mt-2 rounded-lg border border-warn/40 bg-warn/5 p-3 text-sm">
+            <p class="font-medium">{% tr "task.hint_after_failures" %}</p>
+            <div class="prose-task mt-2">{{ hints.0.text|md }}</div>
+          </div>
+        {% endif %}
+        <div class="mt-2 space-y-2">
+          {% for hint in hints %}
+            <details class="rounded-lg border border-line">
+              <summary class="cursor-pointer select-none px-3 py-2 text-sm font-medium">
+                {{ hint.label }}
+              </summary>
+              <div class="prose-task border-t border-line px-3 py-2">{{ hint.text|md }}</div>
+            </details>
+          {% endfor %}
+        </div>
+      {% endif %}
+
+      {% if theory %}
+        <details class="mt-6 rounded-lg border border-line">
+          <summary class="cursor-pointer select-none px-3 py-2 text-sm font-medium">
+            {% tr "task.theory" %} · {% tr "task.theory_cta" %}
+          </summary>
+          <div class="prose-task border-t border-line px-3 py-2">{{ theory|md }}</div>
+        </details>
+      {% endif %}
+
+      {% if reference_solutions %}
+        <details class="mt-4 rounded-lg border border-line">
+          <summary class="cursor-pointer select-none px-3 py-2 text-sm font-medium">
+            {% tr "task.reference_solution" %}
+          </summary>
+          {% for solution in reference_solutions %}
+            <div class="border-t border-line p-3">
+              {% if solution.explanation_md %}
+                <div class="prose-task mb-2">{{ solution.explanation_md|md }}</div>
+              {% endif %}
+              <pre class="code-block">{{ solution.code }}</pre>
+            </div>
+          {% endfor %}
+        </details>
+      {% endif %}
+
+      {% if task.source or task.attribution %}
+        <p class="mt-5 text-xs text-muted">
+          {% if task.source %}{{ task.source }}{% endif %}
+          {% if task.attribution %}<br>{{ task.attribution }}{% endif %}
+        </p>
+      {% endif %}
+    </section>
+
+    <!-- Редактор и результаты -->
+    <section class="space-y-4" :class="tab === 'statement' && 'hidden lg:block'">
+      <form id="solution-form"
+            data-task-slug="{{ task.slug }}"
+            hx-post="{% url 'web:run' task.slug %}"
+            hx-target="#results"
+            hx-swap="innerHTML"
+            hx-indicator="#run-indicator"
+            class="card overflow-hidden"
+            :class="tab === 'results' && 'hidden lg:block'">
+        <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
+          <h2 class="text-sm font-semibold">{% tr "task.editor" %}</h2>
+          <span class="text-xs text-muted">Python 3.12</span>
+        </div>
+
+        <div class="p-3">
+          <label for="code" class="sr-only">{% tr "task.editor" %}</label>
+          <textarea id="code" name="code" rows="18" spellcheck="false"
+                    class="textarea !min-h-[22rem] font-mono text-[13px] leading-6"
+                    placeholder="# ваш код&#10;import sys&#10;...">{{ draft_code }}</textarea>
+          <input type="hidden" name="client_token" value="{{ client_token }}">
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 border-t border-line px-3 py-2.5">
+          <button type="submit" class="btn btn-primary" id="run-button">
+            <span id="run-indicator" class="htmx-indicator h-3 w-3 animate-spin rounded-full border-2 border-current border-t-transparent" aria-hidden="true"></span>
+            {% tr "task.run" %} <span class="kbd">Ctrl ↵</span>
+          </button>
+          <button type="button" class="btn" data-save-draft
+                  hx-post="{% url 'web:draft' task.slug %}"
+                  hx-include="#code"
+                  hx-target="#draft-status"
+                  hx-swap="innerHTML">
+            {% tr "common.save" %} <span class="kbd">Ctrl S</span>
+          </button>
+          <span id="draft-status" class="text-xs text-muted" role="status" aria-live="polite"></span>
+          {% if progress and progress.solved_at %}
+            <span class="badge badge-ok ml-auto">{% tr "status.solved" %}</span>
+          {% endif %}
+        </div>
+      </form>
+
+      <div :class="tab !== 'results' && 'hidden lg:block'" class="space-y-4">
+        <div id="results" class="card p-4" aria-live="polite">
+          {% if last_submission %}
+            {% include "web/partials/result.html" with submission=last_submission rows=last_rows diagnosis=last_diagnosis %}
+          {% else %}
+            <p class="text-sm text-muted">{% tr "task.no_results" %}</p>
+          {% endif %}
+        </div>
+
+        {% if accepted %}
+          <details class="card p-4">
+            <summary class="cursor-pointer text-sm font-medium">{% tr "task.my_solutions" %}</summary>
+            <pre class="code-block mt-3">{{ accepted.source_code }}</pre>
+          </details>
+        {% endif %}
+
+        {% if history %}
+          <div class="card p-4">
+            <h2 class="text-sm font-semibold">{% tr "task.attempts_history" %}</h2>
+            <ul class="mt-2 divide-y divide-line text-sm">
+              {% for item in history %}
+                <li class="flex items-center justify-between gap-2 py-2">
+                  <span class="text-xs text-muted">
+                    #{{ item.attempt_number }} · {{ item.created_at|date:"d.m H:i" }}
+                  </span>
+                  <span class="{{ item.verdict|verdict_class }}">{{ item.verdict|verdict_label }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script type="module" src="{% static 'js/editor.js' %}"></script>
+{% endblock %}

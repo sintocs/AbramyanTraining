@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% tr "catalog.title" %} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container-page py-8">
+  <div class="flex flex-wrap items-end justify-between gap-3">
+    <div>
+      <h1 class="text-2xl font-semibold tracking-tight">{% tr "catalog.title" %}</h1>
+      <p class="mt-1 text-sm text-muted">{% tr "catalog.subtitle" %}</p>
+    </div>
+    <p class="text-sm text-muted" aria-live="polite">
+      {% tr "catalog.found" %}: <span class="font-medium text-fg">{{ total }}</span>
+    </p>
+  </div>
+
+  <div class="mt-6 grid gap-6 lg:grid-cols-[16rem_1fr]">
+    <aside class="lg:sticky lg:top-20 lg:self-start">
+      <h2 class="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+        {% tr "catalog.pick_section" %}
+      </h2>
+      <nav class="space-y-1" aria-label="{% tr 'catalog.pick_section' %}">
+        <a href="{% url 'web:catalog' %}"
+           class="flex items-center justify-between rounded-lg px-2.5 py-2 text-sm
+                  {% if not filters.section %}bg-surface-2 font-medium{% else %}text-muted hover:bg-surface-2{% endif %}">
+          <span>{% tr "common.all" %}</span>
+        </a>
+        {% for item in sections %}
+          <a href="{% url 'web:catalog' %}?section={{ item.section.slug }}"
+             class="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm
+                    {% if filters.section == item.section.slug %}bg-surface-2 font-medium{% else %}text-muted hover:bg-surface-2{% endif %}">
+            <span class="truncate">{{ item.section.display_title }}</span>
+            <span class="shrink-0 font-mono text-[11px] text-muted">{{ item.solved }}/{{ item.total }}</span>
+          </a>
+        {% endfor %}
+      </nav>
+    </aside>
+
+    <section aria-label="{% tr 'catalog.title' %}">
+      <form id="filters"
+            hx-get="{% url 'web:catalog' %}"
+            hx-target="#task-list"
+            hx-swap="innerHTML"
+            hx-push-url="true"
+            hx-trigger="change, keyup changed delay:350ms from:#q"
+            class="card sticky top-16 z-20 flex flex-wrap items-end gap-2 p-3"
+            role="search">
+        <div class="min-w-[14rem] flex-1">
+          <label class="label" for="q">{% tr "common.search" %}</label>
+          <input id="q" type="search" name="q" value="{{ filters.search }}"
+                 class="input" placeholder="{% tr 'catalog.search_placeholder' %}"
+                 autocomplete="off">
+        </div>
+
+        <div class="w-36">
+          <label class="label" for="difficulty">{% tr "common.difficulty" %}</label>
+          <select id="difficulty" name="difficulty" class="select">
+            <option value="">{% tr "common.all" %}</option>
+            {% for level in "12345" %}
+              <option value="{{ level }}" {% if filters.difficulty == level|add:0 %}selected{% endif %}>
+                {{ level }} / 5
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="w-40">
+          <label class="label" for="status">{% tr "common.status" %}</label>
+          <select id="status" name="status" class="select">
+            {% for value, label in statuses %}
+              <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="w-40">
+          <label class="label" for="sort">{% tr "catalog.sort" %}</label>
+          <select id="sort" name="sort" class="select">
+            {% for value, label in sorts %}
+              <option value="{{ value }}" {% if filters.sort == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        {% if filters.section %}<input type="hidden" name="section" value="{{ filters.section }}">{% endif %}
+        {% if filters.subtopic %}<input type="hidden" name="subtopic" value="{{ filters.subtopic }}">{% endif %}
+
+        <a href="{% url 'web:catalog' %}" class="btn btn-ghost btn-sm" title="{% tr 'common.reset' %}">
+          {% tr "common.reset" %}
+        </a>
+      </form>
+
+      <div id="task-list" class="mt-4">
+        {% include "web/partials/task_list.html" %}
+      </div>
+    </section>
+  </div>
+</div>
+{% endblock %}

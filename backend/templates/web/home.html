@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{{ APP_NAME }} — {% tr "app.tagline" %}{% endblock %}
+
+{% block content %}
+<section class="container-page py-12 sm:py-16">
+  <div class="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-center">
+    <div>
+      <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
+        <span class="h-1.5 w-1.5 rounded-full bg-ok"></span>
+        Python 3.12 · автопроверка в песочнице
+      </p>
+      <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
+        От чтения задач —<br class="hidden sm:block">
+        к ежедневной практике
+      </h1>
+      <p class="mt-4 max-w-xl text-[15px] leading-7 text-muted">
+        Тренажёр по задачнику М. Э. Абрамяна: микротеория, задачи с тестами,
+        мгновенный вердикт и понятный разбор ошибок. Без искусственных блокировок.
+      </p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href="{% url 'web:catalog' %}" class="btn btn-primary">{% tr "nav.catalog" %} →</a>
+        <a href="{% url 'web:dashboard' %}" class="btn">{% tr "nav.dashboard" %}</a>
+        {% if IS_GUEST %}
+          <span class="text-xs text-muted">{% tr "auth.guest_note" %}</span>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if day_task %}
+    <aside class="card p-5">
+      <p class="text-xs uppercase tracking-wide text-muted">{% tr "dashboard.next_recommendation" %}</p>
+      <h2 class="mt-2 text-lg font-semibold">{{ day_task_title }}</h2>
+      <p class="mt-1 text-sm text-muted">
+        {{ day_task.section.display_title }} · {% tr "task.number" %} {{ day_task.number }}
+      </p>
+      <div class="mt-4 flex items-center gap-2">
+        {% difficulty_dots day_task.difficulty %}
+        <span class="badge">{{ day_task.section.code }}</span>
+      </div>
+      <a href="{{ day_task.get_absolute_url }}" class="btn btn-primary mt-5 w-full">
+        {% tr "task.run" %} →
+      </a>
+    </aside>
+    {% endif %}
+  </div>
+</section>
+
+<section class="container-page">
+  <div class="grid gap-3 sm:grid-cols-3">
+    {% for title, text in feature_cards %}
+      <div class="card p-4">
+        <h3 class="text-sm font-semibold">{{ title }}</h3>
+        <p class="mt-1 text-sm text-muted">{{ text }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container-page mt-12">
+  <div class="flex items-end justify-between">
+    <div>
+      <h2 class="text-xl font-semibold tracking-tight">{% tr "catalog.pick_section" %}</h2>
+      <p class="mt-1 text-sm text-muted">
+        {{ total_sections }} · {% tr "task.theory_cta" %}
+      </p>
+    </div>
+    <a href="{% url 'web:catalog' %}" class="link text-sm">{% tr "nav.catalog" %} →</a>
+  </div>
+
+  <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% for item in sections %}
+      <a href="{% url 'web:catalog' %}?section={{ item.section.slug }}"
+         class="card group p-4 transition-colors hover:bg-surface-2">
+        <div class="flex items-center justify-between gap-3">
+          <span class="font-mono text-xs text-muted">{{ item.section.code }}</span>
+          <span class="text-xs text-muted">{{ item.solved }}/{{ item.total }}</span>
+        </div>
+        <h3 class="mt-2 font-medium">{{ item.section.display_title }}</h3>
+        <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-surface-2" role="presentation">
+          <div class="h-full rounded-full bg-accent" style="width: {% widthratio item.solved item.total 100 %}%"></div>
+        </div>
+        <p class="mt-2 text-xs text-muted">{% tr "catalog.progress_in_section" %}</p>
+      </a>
+    {% empty %}
+      <div class="card p-6 text-sm text-muted">
+        Контент ещё не загружен. Добавьте раздел и задачи в админке
+        (<span class="font-mono">/admin/</span>) или импортируйте JSON.
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

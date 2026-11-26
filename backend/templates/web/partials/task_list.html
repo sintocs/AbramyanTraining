@@ -1,0 +1,63 @@
+{% load ui %}
+{% if tasks %}
+  <ul class="divide-y divide-line overflow-hidden rounded-xl2 border border-line bg-surface">
+    {% for task in tasks %}
+      <li>
+        <a href="{{ task.get_absolute_url }}"
+           class="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
+          <span class="w-14 shrink-0 font-mono text-xs text-muted">
+            {{ task.section.code }}{{ task.number }}
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-medium">{{ task.display_title }}</span>
+            <span class="mt-0.5 flex items-center gap-2 text-xs text-muted">
+              {% difficulty_dots task.difficulty %}
+              {% if task.tags %}
+                <span class="hidden truncate sm:inline">{{ task.tags|join:" · " }}</span>
+              {% endif %}
+            </span>
+          </span>
+          <span class="hidden shrink-0 sm:block">
+            {% if task.user_attempts %}
+              <span class="text-xs text-muted">{{ task.user_attempts }} {% tr "common.attempts" %}</span>
+            {% endif %}
+          </span>
+          <span class="shrink-0 {{ task.user_status|status_class }}">
+            {{ task.user_status|status_label }}
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if page.has_other_pages %}
+    <nav class="mt-4 flex items-center justify-between gap-2 text-sm" aria-label="pagination">
+      {% if page.has_previous %}
+        <a class="btn btn-sm"
+           href="{% query_replace page=page.previous_page_number %}"
+           hx-get="{% query_replace page=page.previous_page_number %}"
+           hx-target="#task-list" hx-swap="innerHTML" hx-push-url="true">
+          ← {% tr "common.prev" %}
+        </a>
+      {% else %}<span></span>{% endif %}
+
+      <span class="text-xs text-muted">
+        {{ page.number }} / {{ page.paginator.num_pages }}
+      </span>
+
+      {% if page.has_next %}
+        <a class="btn btn-sm"
+           href="{% query_replace page=page.next_page_number %}"
+           hx-get="{% query_replace page=page.next_page_number %}"
+           hx-target="#task-list" hx-swap="innerHTML" hx-push-url="true">
+          {% tr "common.next" %} →
+        </a>
+      {% else %}<span></span>{% endif %}
+    </nav>
+  {% endif %}
+{% else %}
+  <div class="card p-8 text-center">
+    <p class="text-sm text-muted">{% tr "catalog.empty" %}</p>
+    <a href="{% url 'web:catalog' %}" class="btn btn-sm mt-4">{% tr "common.reset" %}</a>
+  </div>
+{% endif %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% tr "common.loading" %} — {{ APP_NAME }}{% endblock %}
+{% block content %}
+<div class="container-page py-24 text-center">
+  <h1 class="text-xl font-semibold">Нет подключения</h1>
+  <p class="mt-2 text-sm text-muted">
+    Условия и теория доступны офлайн, а проверка решений требует сети.
+    Черновик сохраняется локально и отправится, когда соединение вернётся.
+  </p>
+  <a href="{% url 'web:catalog' %}" class="btn btn-primary mt-6">{% tr "nav.catalog" %}</a>
+</div>
+{% endblock %}

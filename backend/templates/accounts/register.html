@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% tr "auth.register_title" %} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container-page max-w-md py-10">
+  <h1 class="text-2xl font-semibold tracking-tight">{% tr "auth.register_title" %}</h1>
+  <p class="mt-1 text-sm text-muted">{% tr "auth.guest_note" %}</p>
+
+  <form method="post" class="card mt-4 space-y-4 p-5">
+    {% csrf_token %}
+    {% for field in form %}
+      <div>
+        <label class="label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<p class="mt-1 text-xs text-muted">{{ field.help_text }}</p>{% endif %}
+        {% for error in field.errors %}<p class="mt-1 text-xs text-err">{{ error }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    <button type="submit" class="btn btn-primary w-full">{% tr "auth.submit_register" %}</button>
+  </form>
+
+  {% include "accounts/_oauth.html" %}
+
+  <p class="mt-4 text-center text-sm text-muted">
+    <a href="{% url 'accounts:login' %}" class="link">{% tr "auth.submit_login" %}</a>
+  </p>
+</div>
+{% endblock %}

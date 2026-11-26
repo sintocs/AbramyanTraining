@@ -1,0 +1,19 @@
+{
+  "name": "Абрамян Тренажёр",
+  "short_name": "Тренажёр",
+  "description": "Практика Python по задачнику М. Э. Абрамяна: задачи, тесты и разбор ошибок.",
+  "start_url": "/catalog/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfbfa",
+  "theme_color": "#3d5afe",
+  "lang": "ru",
+  "icons": [
+    {
+      "src": "/static/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}
+  <div class="breadcrumbs">
+    <a href="{% url 'admin:index' %}">Главная</a>
+    &rsaquo; <a href="{% url 'admin:content_section_changelist' %}">Разделы</a>
+    &rsaquo; Импорт
+  </div>
+{% endblock %}
+
+{% block content %}
+  <h1>Импорт задач из JSON</h1>
+  <p class="help">
+    Формат — version 1. Импорт идемпотентен по паре (раздел, номер задачи):
+    повторная загрузка обновляет задачу и её тесты. Пример — <code>content/fixtures/seed_begin.json</code>.
+  </p>
+
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      {% for field in form %}
+        <div class="form-row">
+          {{ field.errors }}
+          <div>
+            <label for="{{ field.id_for_label }}"{% if field.field.required %} class="required"{% endif %}>
+              {{ field.label }}:
+            </label>
+            {{ field }}
+            {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </fieldset>
+    <div class="submit-row">
+      <input type="submit" value="Импортировать" class="default">
+      <a href="{% url 'admin:content_section_changelist' %}" class="button cancel-link">Отмена</a>
+    </div>
+  </form>
+{% endblock %}

@@ -1,0 +1,136 @@
+{% load static ui %}<!doctype html>
+<html lang="{{ LANG }}" data-theme="light" class="h-full">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfbfa">
+  <title>{% block title %}{{ APP_NAME }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{% tr 'app.tagline' %}{% endblock %}">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+  <link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("theme");
+        var theme = stored || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      } catch (e) { /* no-op */ }
+    })();
+  </script>
+  {% block head %}{% endblock %}
+</head>
+<body class="flex min-h-dvh flex-col" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+  <a href="#main" class="skip-link">{% tr "common.skip" %}</a>
+
+  <header class="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur">
+    <div class="container-page flex h-14 items-center gap-3">
+      <a href="{% url 'web:home' %}" class="flex items-center gap-2 font-semibold tracking-tight">
+        <span class="grid h-7 w-7 place-items-center rounded-lg bg-accent text-accent-fg" aria-hidden="true">A</span>
+        <span class="hidden sm:inline">{{ APP_NAME }}</span>
+      </a>
+
+      <nav class="ml-2 flex items-center gap-1" aria-label="{% tr 'common.filter' %}">
+        <a href="{% url 'web:catalog' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'catalog' or request.resolver_match.url_name == 'task' %}nav-link-active{% endif %}">
+          {% tr "nav.catalog" %}
+        </a>
+        <a href="{% url 'web:dashboard' %}"
+           class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}nav-link-active{% endif %}">
+          {% tr "nav.dashboard" %}
+        </a>
+      </nav>
+
+      <div class="ml-auto flex items-center gap-1.5">
+        {% if IS_GUEST %}
+          <a href="{% url 'accounts:register' %}" class="hidden text-xs text-muted hover:text-fg sm:inline">
+            {% tr "nav.guest_badge" %}
+          </a>
+          <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm">{% tr "nav.guest_cta" %}</a>
+        {% else %}
+          <a href="{% url 'web:profile' %}" class="nav-link hidden sm:inline-flex">{{ request.user.short_name }}</a>
+          <form method="post" action="{% url 'accounts:logout' %}" class="inline">
+            {% csrf_token %}
+            <button class="btn btn-ghost btn-sm" type="submit">{% tr "nav.logout" %}</button>
+          </form>
+        {% endif %}
+
+        <form method="post" action="{% url 'set_language' %}" class="inline">
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+          <label class="sr-only" for="lang-select">{% tr "nav.language" %}</label>
+          <select id="lang-select" name="language" class="select !w-auto !px-2 !py-1 text-xs"
+                  onchange="this.form.submit()">
+            <option value="ru" {% if LANG == "ru" %}selected{% endif %}>RU</option>
+            <option value="en" {% if LANG == "en" %}selected{% endif %}>EN</option>
+          </select>
+        </form>
+
+        <button type="button" class="btn btn-ghost btn-sm" data-theme-toggle
+                aria-label="{% tr 'nav.theme' %}" title="{% tr 'nav.theme' %}">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="btn btn-ghost btn-sm" data-shortcuts-open
+                aria-label="{% tr 'help.title' %}">
+          <span class="kbd">?</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container-page mt-4 space-y-2" role="status" aria-live="polite">
+      {% for message in messages %}
+        <div class="toast {% if message.tags == 'error' %}border-err/40{% endif %}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main id="main" class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t border-line py-8 text-xs text-muted">
+    <div class="container-page flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <p>
+        {{ APP_NAME }} · Python 3.12 · {% tr "app.tagline" %}
+      </p>
+      <p>
+        Задачи вдохновлены задачником М. Э. Абрамяна «1000 задач по программированию».
+        Тексты — собственные переформулировки; атрибуция хранится в карточке задачи.
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="shortcuts-dialog" class="card w-[min(92vw,32rem)] p-0 backdrop:bg-black/40">
+    <div class="flex items-center justify-between border-b border-line px-4 py-3">
+      <h2 class="text-sm font-semibold">{% tr "help.title" %}</h2>
+      <button type="button" class="btn btn-ghost btn-sm" data-shortcuts-close aria-label="{% tr 'common.close' %}">✕</button>
+    </div>
+    <dl class="divide-y divide-line text-sm">
+      <div class="flex items-center justify-between px-4 py-2.5">
+        <dt>{% tr "help.run" %}</dt><dd><span class="kbd">Ctrl</span> + <span class="kbd">Enter</span></dd>
+      </div>
+      <div class="flex items-center justify-between px-4 py-2.5">
+        <dt>{% tr "help.save" %}</dt><dd><span class="kbd">Ctrl</span> + <span class="kbd">S</span></dd>
+      </div>
+      <div class="flex items-center justify-between px-4 py-2.5">
+        <dt>{% tr "help.help" %}</dt><dd><span class="kbd">?</span></dd>
+      </div>
+      <div class="flex items-center justify-between px-4 py-2.5">
+        <dt>{% tr "help.close" %}</dt><dd><span class="kbd">Esc</span></dd>
+      </div>
+    </dl>
+  </dialog>
+
+  <script src="{% static 'js/htmx.min.js' %}" defer></script>
+  <script type="module" src="{% static 'js/app.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

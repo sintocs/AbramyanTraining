@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% tr "auth.profile_title" %} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container-page max-w-3xl py-8">
+  <h1 class="text-2xl font-semibold tracking-tight">{% tr "auth.profile_title" %}</h1>
+  <p class="mt-1 text-sm text-muted">{{ request.user.email }}</p>
+
+  {% if IS_GUEST %}
+    <div class="card mt-4 border-warn/40 bg-warn/5 p-4 text-sm">
+      <p class="font-medium">{% tr "nav.guest_badge" %}</p>
+      <p class="mt-1 text-muted">{% tr "auth.guest_note" %}</p>
+      <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-sm mt-3">{% tr "nav.guest_cta" %}</a>
+    </div>
+  {% endif %}
+
+  <form method="post" class="card mt-4 space-y-4 p-5">
+    {% csrf_token %}
+    <div>
+      <label class="label" for="display_name">{% tr "auth.display_name" %}</label>
+      <input id="display_name" name="display_name" class="input"
+             value="{{ request.user.display_name }}" maxlength="120" autocomplete="nickname">
+    </div>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="label" for="locale">{% tr "nav.language" %}</label>
+        <select id="locale" name="locale" class="select">
+          <option value="ru" {% if request.user.locale == "ru" %}selected{% endif %}>Русский</option>
+          <option value="en" {% if request.user.locale == "en" %}selected{% endif %}>English</option>
+        </select>
+      </div>
+      <div>
+        <label class="label" for="daily_goal">{% tr "dashboard.daily_goal" %}</label>
+        <input id="daily_goal" name="daily_goal" type="number" min="1" max="50" class="input"
+               value="{{ request.user.daily_goal }}">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">{% tr "common.save" %}</button>
+  </form>
+
+  <div class="card mt-4 grid grid-cols-3 divide-x divide-line p-4 text-center">
+    <div>
+      <p class="text-2xl font-semibold tabular-nums">{{ summary.solved }}</p>
+      <p class="text-xs text-muted">{% tr "status.solved" %}</p>
+    </div>
+    <div>
+      <p class="text-2xl font-semibold tabular-nums">{{ summary.streak_current }}</p>
+      <p class="text-xs text-muted">{% tr "dashboard.streak" %}</p>
+    </div>
+    <div>
+      <p class="text-2xl font-semibold tabular-nums">{{ summary.streak_best }}</p>
+      <p class="text-xs text-muted">{% tr "dashboard.best_streak" %}</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

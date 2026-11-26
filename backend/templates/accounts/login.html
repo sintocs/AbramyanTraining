@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load ui %}
+{% block title %}{% tr "auth.login_title" %} — {{ APP_NAME }}{% endblock %}
+
+{% block content %}
+<div class="container-page max-w-md py-10">
+  <h1 class="text-2xl font-semibold tracking-tight">{% tr "auth.login_title" %}</h1>
+  <p class="mt-1 text-sm text-muted">{% tr "auth.guest_note" %}</p>
+
+  {% if form.non_field_errors %}
+    <div class="mt-4 rounded-lg border border-err/40 bg-err/5 p-3 text-sm text-err" role="alert">
+      {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" class="card mt-4 space-y-4 p-5">
+    {% csrf_token %}
+    <div>
+      <label class="label" for="id_username">{% tr "auth.email" %}</label>
+      <input id="id_username" name="username" type="email" class="input" required autofocus
+             autocomplete="email" value="{{ form.username.value|default:'' }}">
+      {% for error in form.username.errors %}<p class="mt-1 text-xs text-err">{{ error }}</p>{% endfor %}
+    </div>
+    <div>
+      <label class="label" for="id_password">{% tr "auth.password" %}</label>
+      <input id="id_password" name="password" type="password" class="input" required
+             autocomplete="current-password">
+      {% for error in form.password.errors %}<p class="mt-1 text-xs text-err">{{ error }}</p>{% endfor %}
+    </div>
+    <button type="submit" class="btn btn-primary w-full">{% tr "auth.submit_login" %}</button>
+  </form>
+
+  {% include "accounts/_oauth.html" %}
+
+  <p class="mt-4 text-center text-sm text-muted">
+    <a href="{% url 'accounts:register' %}" class="link">{% tr "auth.register_title" %}</a>
+  </p>
+</div>
+{% endblock %}

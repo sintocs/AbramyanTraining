@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "section": {
+    "code": "Integer",
+    "slug": "integer",
+    "order": 2,
+    "title_ru": "Целые числа",
+    "title_en": "Integers",
+    "theory_ru": "Целые числа в Python не переполняются, поэтому арифметика над ними безопасна.\n\n**Полезно**\n\n- `//` — целочисленное деление, `%` — остаток.\n- `abs(x)` — модуль числа.\n- `divmod(a, b)` возвращает пару «частное, остаток».\n- Знак остатка `%` в Python совпадает со знаком делителя.",
+    "theory_en": "Python integers do not overflow, so arithmetic on them is safe.\n\n**Useful**\n\n- `//` is integer division, `%` is the remainder.\n- `abs(x)` is the absolute value.\n- `divmod(a, b)` returns the pair (quotient, remainder).\n- In Python the sign of `%` follows the divisor."
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "slug": "integer-1-quotient-remainder",
+      "difficulty": 1,
+      "tags": ["division", "modulo"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Частное и остаток",
+          "statement_md": "Даны целое число `a` и натуральное `b`. Выведите неполное частное и остаток от деления `a` на `b`.",
+          "input_spec": "Два целых числа `a` и `b` (`b != 0`) в одной строке.",
+          "output_spec": "Два целых числа через пробел: `a // b` и `a % b`.",
+          "constraints": "`-10^9 <= a <= 10^9`, `1 <= b <= 10^9`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Quotient and remainder",
+          "statement_md": "Given an integer `a` and a positive integer `b`, print the integer quotient and the remainder of `a` divided by `b`.",
+          "input_spec": "Two integers `a` and `b` (`b != 0`) on a single line.",
+          "output_spec": "Two integers separated by a space: `a // b` and `a % b`.",
+          "constraints": "`-10^9 <= a <= 10^9`, `1 <= b <= 10^9`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "17 5\n", "expected_stdout": "3 2", "is_sample": true},
+        {"index": 2, "stdin": "10 3\n", "expected_stdout": "3 1"},
+        {"index": 3, "stdin": "7 7\n", "expected_stdout": "1 0"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Неполное частное — сколько раз делитель помещается в число."},
+        {"level": 2, "language": "ru", "text_md": "Оператор `//` даёт частное, `%` — остаток."},
+        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(a // b, a % b)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "a, b = map(int, input().split())\nprint(a // b, a % b)\n",
+          "explanation_md": "Для положительного `b` операторы `//` и `%` дают нужные частное и остаток.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "integer-2-last-digit",
+      "difficulty": 1,
+      "tags": ["digits", "modulo"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Последняя цифра",
+          "statement_md": "Дано натуральное число. Выведите его последнюю цифру.",
+          "input_spec": "Одно натуральное число `n`.",
+          "output_spec": "Одна цифра — последняя цифра числа `n`.",
+          "constraints": "`1 <= n <= 10^18`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Last digit",
+          "statement_md": "Given a positive integer, print its last digit.",
+          "input_spec": "A single positive integer `n`.",
+          "output_spec": "One digit — the last digit of `n`.",
+          "constraints": "`1 <= n <= 10^18`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "1234\n", "expected_stdout": "4", "is_sample": true},
+        {"index": 2, "stdin": "7\n", "expected_stdout": "7"},
+        {"index": 3, "stdin": "1000\n", "expected_stdout": "0"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Последняя цифра — это остаток от деления на 10."},
+        {"level": 2, "language": "ru", "text_md": "Используйте оператор `%`."},
+        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n % 10)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "n = int(input())\nprint(n % 10)\n",
+          "explanation_md": "Остаток от деления на 10 — это младшая цифра числа.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "integer-3-tens-digit",
+      "difficulty": 2,
+      "tags": ["digits", "modulo"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Цифра десятков",
+          "statement_md": "Дано натуральное число. Выведите цифру десятков (вторую справа).",
+          "input_spec": "Одно натуральное число `n`.",
+          "output_spec": "Одна цифра — цифра десятков числа `n`.",
+          "constraints": "`10 <= n <= 10^18`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Tens digit",
+          "statement_md": "Given a positive integer, print its tens digit (second from the right).",
+          "input_spec": "A single positive integer `n`.",
+          "output_spec": "One digit — the tens digit of `n`.",
+          "constraints": "`10 <= n <= 10^18`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "1234\n", "expected_stdout": "3", "is_sample": true},
+        {"index": 2, "stdin": "987\n", "expected_stdout": "8"},
+        {"index": 3, "stdin": "1000\n", "expected_stdout": "0"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Сначала избавьтесь от последней цифры, затем снова возьмите остаток."},
+        {"level": 2, "language": "ru", "text_md": "`(n // 10) % 10` — цифра десятков."},
+        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint((n // 10) % 10)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "n = int(input())\nprint((n // 10) % 10)\n",
+          "explanation_md": "Деление на 10 отбрасывает последнюю цифру, остаток по модулю 10 берёт новую последнюю.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "integer-4-reverse-two-digit",
+      "difficulty": 2,
+      "tags": ["digits"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Перестановка цифр",
+          "statement_md": "Дано двузначное число. Выведите число, полученное перестановкой его цифр.",
+          "input_spec": "Одно двузначное число `n`.",
+          "output_spec": "Одно число — цифры в обратном порядке.",
+          "constraints": "`10 <= n <= 99`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Swap digits",
+          "statement_md": "Given a two-digit number, print the number obtained by swapping its digits.",
+          "input_spec": "A single two-digit number `n`.",
+          "output_spec": "One number — the digits in reverse order.",
+          "constraints": "`10 <= n <= 99`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "34\n", "expected_stdout": "43", "is_sample": true},
+        {"index": 2, "stdin": "10\n", "expected_stdout": "1"},
+        {"index": 3, "stdin": "99\n", "expected_stdout": "99"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Разбейте число на цифры десятков и единиц."},
+        {"level": 2, "language": "ru", "text_md": "Новое число: `единицы * 10 + десятки`."},
+        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\ntens, ones = divmod(n, 10)\nprint(ones * 10 + tens)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "n = int(input())\ntens, ones = divmod(n, 10)\nprint(ones * 10 + tens)\n",
+          "explanation_md": "`divmod` за один шаг даёт обе цифры, затем собираем число в обратном порядке.",
+          "is_reference": true
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "integer-5-sum-digits-three",
+      "difficulty": 2,
+      "tags": ["digits", "sum"],
+      "time_limit_ms": 2000,
+      "memory_mb": 256,
+      "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
+      "attribution": "Вдохновлено задачником М. Э. Абрамяна «1000 задач по программированию». Текст переформулирован.",
+      "translations": {
+        "ru": {
+          "title": "Сумма цифр трёхзначного числа",
+          "statement_md": "Дано трёхзначное число. Выведите сумму его цифр.",
+          "input_spec": "Одно трёхзначное число `n`.",
+          "output_spec": "Одно целое число — сумма цифр.",
+          "constraints": "`100 <= n <= 999`.",
+          "notes": ""
+        },
+        "en": {
+          "title": "Sum of digits",
+          "statement_md": "Given a three-digit number, print the sum of its digits.",
+          "input_spec": "A single three-digit number `n`.",
+          "output_spec": "One integer — the sum of the digits.",
+          "constraints": "`100 <= n <= 999`.",
+          "notes": ""
+        }
+      },
+      "tests": [
+        {"index": 1, "stdin": "123\n", "expected_stdout": "6", "is_sample": true},
+        {"index": 2, "stdin": "999\n", "expected_stdout": "27"},
+        {"index": 3, "stdin": "100\n", "expected_stdout": "1"}
+      ],
+      "hints": [
+        {"level": 1, "language": "ru", "text_md": "Последовательно извлекайте цифры остатком от деления на 10."},
+        {"level": 2, "language": "ru", "text_md": "Можно сложить `n % 10`, `(n // 10) % 10` и `n // 100`."},
+        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n % 10 + (n // 10) % 10 + n // 100)\n```"}
+      ],
+      "solutions": [
+        {
+          "language": "python",
+          "code": "n = int(input())\nprint(n % 10 + (n // 10) % 10 + n // 100)\n",
+          "explanation_md": "Каждое слагаемое выделяет одну цифру трёхзначного числа.",
+          "is_reference": true
+        }
+      ]
+    }
+  ]
+}
