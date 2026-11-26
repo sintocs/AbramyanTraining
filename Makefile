@@ -14,7 +14,7 @@ help: ## Список команд
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}'
 
 env: ## Создать .env со случайными SECRET_KEY и RUNNER_API_TOKEN
-	$(PY) -c "import pathlib,secrets;p=pathlib.Path('.env');p.write_text(pathlib.Path('.env.example').read_text(encoding='utf-8').replace('SECRET_KEY=dev-insecure-change-me','SECRET_KEY='+secrets.token_urlsafe(50)).replace('RUNNER_API_TOKEN=','RUNNER_API_TOKEN='+secrets.token_urlsafe(32)),encoding='utf-8');print('.env создан')"
+	uv run --no-project python scripts/gen_env.py
 
 install: ## Зависимости Python + Tailwind
 	uv sync --extra dev
