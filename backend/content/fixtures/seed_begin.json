@@ -14,7 +14,10 @@
       "number": 1,
       "slug": "begin-1-sum",
       "difficulty": 1,
-      "tags": ["io", "arithmetic"],
+      "tags": [
+        "io",
+        "arithmetic"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
@@ -38,14 +41,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "3 4\n", "expected_stdout": "7", "is_sample": true},
-        {"index": 2, "stdin": "100 -50\n", "expected_stdout": "50"},
-        {"index": 3, "stdin": "-7 -8\n", "expected_stdout": "-15"}
+        {
+          "index": 1,
+          "stdin": "3 4\n",
+          "expected_stdout": "7",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "100 -50\n",
+          "expected_stdout": "50"
+        },
+        {
+          "index": 3,
+          "stdin": "-7 -8\n",
+          "expected_stdout": "-15"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Сначала прочитайте строку целиком, затем разбейте её на два числа."},
-        {"level": 2, "language": "ru", "text_md": "`a, b = map(int, input().split())` — удобный способ прочитать пару чисел."},
-        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(a + b)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Разделите задачу на четыре действия: получить строку, разделить её на части, превратить части в числа, сложить.\n\nКлючевая мысль: `input()` возвращает строку `\"3 4\"`, а не два числа, поэтому её сначала нужно разобрать."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. `input()` — прочитать одну строку.\n2. `.split()` — разделить её по пробелам, получится список строк.\n3. Применить `int` к каждому элементу (удобно через `map`).\n4. Разложить результат по двум переменным: `a, b = ...`.\n5. Вывести `a + b` одним `print`.\n\nПроверка: для `3 4` должно получиться `7`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\na, b = map(int, input().split())\nprint(a + b)\n```\n\nПо шагам: `input().split()` → `[\"3\", \"4\"]`; `map(int, ...)` → `3` и `4`; `a, b = ...` кладёт их в переменные; `print` выводит сумму.\n\nЧастые ошибки: `int(input())` на `3 4` падает с `ValueError`; `print(a, b)` печатает `3 4` вместо `7`."
+        }
       ],
       "solutions": [
         {
@@ -60,7 +88,10 @@
       "number": 2,
       "slug": "begin-2-rectangle",
       "difficulty": 1,
-      "tags": ["arithmetic", "geometry"],
+      "tags": [
+        "arithmetic",
+        "geometry"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
@@ -84,14 +115,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "3 4\n", "expected_stdout": "14 12", "is_sample": true},
-        {"index": 2, "stdin": "1 1\n", "expected_stdout": "4 1"},
-        {"index": 3, "stdin": "10 5\n", "expected_stdout": "30 50"}
+        {
+          "index": 1,
+          "stdin": "3 4\n",
+          "expected_stdout": "14 12",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "1 1\n",
+          "expected_stdout": "4 1"
+        },
+        {
+          "index": 3,
+          "stdin": "10 5\n",
+          "expected_stdout": "30 50"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Периметр — сумма всех сторон, площадь — произведение двух сторон."},
-        {"level": 2, "language": "ru", "text_md": "Выведите два значения через пробел в одном `print`."},
-        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(2 * (a + b), a * b)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Нужны два разных числа из одних и тех же сторон. Периметр — длина «забора» вокруг фигуры, площадь — сколько клеток внутри.\n\nФормулы: `2 * (a + b)` и `a * b`."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать пару чисел (так же, как в задаче про сумму).\n2. Периметр: сложить стороны и умножить на 2.\n3. Площадь: умножить стороны.\n4. Вывести оба значения одним `print` через запятую — Python сам поставит пробел.\n\nПорядок важен: сначала периметр, потом площадь."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\na, b = map(int, input().split())\nperimeter = 2 * (a + b)\narea = a * b\nprint(perimeter, area)\n```\n\nДля `3 4`: периметр `14`, площадь `12`, вывод `14 12`.\n\nЧастая ошибка: `print(perimeter + area)` — складывает числа вместо вывода двух значений."
+        }
       ],
       "solutions": [
         {
@@ -106,7 +162,10 @@
       "number": 3,
       "slug": "begin-3-swap",
       "difficulty": 1,
-      "tags": ["io", "variables"],
+      "tags": [
+        "io",
+        "variables"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
@@ -130,14 +189,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "1 2\n", "expected_stdout": "2 1", "is_sample": true},
-        {"index": 2, "stdin": "10 20\n", "expected_stdout": "20 10"},
-        {"index": 3, "stdin": "-3 7\n", "expected_stdout": "7 -3"}
+        {
+          "index": 1,
+          "stdin": "1 2\n",
+          "expected_stdout": "2 1",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "10 20\n",
+          "expected_stdout": "20 10"
+        },
+        {
+          "index": 3,
+          "stdin": "-3 7\n",
+          "expected_stdout": "7 -3"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Поменяйте порядок вывода, а не значения переменных."},
-        {"level": 2, "language": "ru", "text_md": "В Python можно обменять значения одной строкой: `a, b = b, a`."},
-        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(b, a)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Обмен значений — это про порядок. Важно только, что стоит первым в выводе, а не что лежит в переменных.\n\nВопрос: какое число должно быть напечатано первым?"
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `a` и `b`.\n2. Вывести их в обратном порядке: сначала `b`, затем `a`.\n3. Оба значения — в одном `print`, чтобы они оказались в одной строке.\n\nЕсли нужно именно обменять значения, в Python это делается одной строкой: `a, b = b, a`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\na, b = map(int, input().split())\nprint(b, a)\n```\n\n`print(b, a)` выводит два значения через пробел: для `1 2` получится `2 1`.\n\nЧастая ошибка: `print(a, b)` — порядок не изменён."
+        }
       ],
       "solutions": [
         {
@@ -152,7 +236,10 @@
       "number": 4,
       "slug": "begin-4-square-cube",
       "difficulty": 1,
-      "tags": ["arithmetic", "powers"],
+      "tags": [
+        "arithmetic",
+        "powers"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
@@ -176,14 +263,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "3\n", "expected_stdout": "9 27", "is_sample": true},
-        {"index": 2, "stdin": "10\n", "expected_stdout": "100 1000"},
-        {"index": 3, "stdin": "0\n", "expected_stdout": "0 0"}
+        {
+          "index": 1,
+          "stdin": "3\n",
+          "expected_stdout": "9 27",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "10\n",
+          "expected_stdout": "100 1000"
+        },
+        {
+          "index": 3,
+          "stdin": "0\n",
+          "expected_stdout": "0 0"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Квадрат — число, умноженное само на себя."},
-        {"level": 2, "language": "ru", "text_md": "Можно использовать `n ** 2` и `n ** 3` или обычное умножение."},
-        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n * n, n * n * n)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Из одного числа нужно получить два результата. Квадрат — число, умноженное само на себя; куб — умноженное на себя ещё раз.\n\nСначала прочитайте число, потом посчитайте оба значения."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать одно число: `int(input())` — здесь в строке только одно число, поэтому `split` не нужен.\n2. Квадрат: `n * n` (или `n ** 2`).\n3. Куб: `n * n * n` (или `n ** 3`).\n4. Вывести оба через запятую в одном `print`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\nn = int(input())\nprint(n * n, n * n * n)\n```\n\nДля `3` → `9 27`. Для `0` → `0 0`: ноль в любой степени остаётся нулём.\n\nЧастая ошибка: записать куб как `n * 3` — это утроенное число, а не куб."
+        }
       ],
       "solutions": [
         {
@@ -198,7 +310,10 @@
       "number": 5,
       "slug": "begin-5-abs-diff",
       "difficulty": 1,
-      "tags": ["arithmetic", "abs"],
+      "tags": [
+        "arithmetic",
+        "abs"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Begin",
@@ -222,14 +337,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "3 10\n", "expected_stdout": "7", "is_sample": true},
-        {"index": 2, "stdin": "10 3\n", "expected_stdout": "7"},
-        {"index": 3, "stdin": "-5 5\n", "expected_stdout": "10"}
+        {
+          "index": 1,
+          "stdin": "3 10\n",
+          "expected_stdout": "7",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "10 3\n",
+          "expected_stdout": "7"
+        },
+        {
+          "index": 3,
+          "stdin": "-5 5\n",
+          "expected_stdout": "10"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Разность может быть отрицательной, а модуль — нет."},
-        {"level": 2, "language": "ru", "text_md": "В Python есть встроенная функция `abs`."},
-        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(abs(a - b))\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Разность зависит от порядка: `a - b` и `b - a` — противоположные числа. Модуль убирает знак, поэтому порядок перестаёт иметь значение.\n\nПодумайте, какая встроенная функция возвращает число без знака."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `a` и `b`.\n2. Посчитать разность `a - b`.\n3. Взять модуль: `abs(...)`.\n4. Вывести одно число.\n\n`abs(b - a)` даёт тот же результат."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\na, b = map(int, input().split())\nprint(abs(a - b))\n```\n\nДля `3 10`: `3 - 10 = -7`, `abs(-7) = 7`. Для `-5 5`: `-10` → `10`.\n\nЧастая ошибка: вывести `a - b` без `abs` — на тесте `3 10` получится `-7` вместо `7`."
+        }
       ],
       "solutions": [
         {

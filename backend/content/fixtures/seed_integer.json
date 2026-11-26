@@ -14,7 +14,10 @@
       "number": 1,
       "slug": "integer-1-quotient-remainder",
       "difficulty": 1,
-      "tags": ["division", "modulo"],
+      "tags": [
+        "division",
+        "modulo"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
@@ -38,14 +41,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "17 5\n", "expected_stdout": "3 2", "is_sample": true},
-        {"index": 2, "stdin": "10 3\n", "expected_stdout": "3 1"},
-        {"index": 3, "stdin": "7 7\n", "expected_stdout": "1 0"}
+        {
+          "index": 1,
+          "stdin": "17 5\n",
+          "expected_stdout": "3 2",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "10 3\n",
+          "expected_stdout": "3 1"
+        },
+        {
+          "index": 3,
+          "stdin": "7 7\n",
+          "expected_stdout": "1 0"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Неполное частное — сколько раз делитель помещается в число."},
-        {"level": 2, "language": "ru", "text_md": "Оператор `//` даёт частное, `%` — остаток."},
-        {"level": 3, "language": "ru", "text_md": "```python\na, b = map(int, input().split())\nprint(a // b, a % b)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Деление с остатком отвечает на два вопроса: сколько целых раз делитель помещается в число и что осталось.\n\nВ Python это две разные операции, и обе нужны в ответе."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `a` и `b`.\n2. Неполное частное — `a // b` (два слэша: деление с округлением вниз).\n3. Остаток — `a % b`.\n4. Вывести оба значения в одном `print`.\n\nПроверка: `17 5` → пятёрка помещается 3 раза, остаток 2."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\na, b = map(int, input().split())\nprint(a // b, a % b)\n```\n\n`17 // 5` → `3`, `17 % 5` → `2`.\n\nЧастая ошибка: один `/` даёт дробное `3.4`, а проверка ждёт целые числа."
+        }
       ],
       "solutions": [
         {
@@ -60,7 +88,10 @@
       "number": 2,
       "slug": "integer-2-last-digit",
       "difficulty": 1,
-      "tags": ["digits", "modulo"],
+      "tags": [
+        "digits",
+        "modulo"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
@@ -84,14 +115,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "1234\n", "expected_stdout": "4", "is_sample": true},
-        {"index": 2, "stdin": "7\n", "expected_stdout": "7"},
-        {"index": 3, "stdin": "1000\n", "expected_stdout": "0"}
+        {
+          "index": 1,
+          "stdin": "1234\n",
+          "expected_stdout": "4",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "7\n",
+          "expected_stdout": "7"
+        },
+        {
+          "index": 3,
+          "stdin": "1000\n",
+          "expected_stdout": "0"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Последняя цифра — это остаток от деления на 10."},
-        {"level": 2, "language": "ru", "text_md": "Используйте оператор `%`."},
-        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n % 10)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Последняя цифра — это то, что остаётся после отбрасывания всех полных десятков.\n\nПодумайте, какая операция возвращает именно остаток от деления на 10."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать число `n`.\n2. Взять остаток от деления на 10: `n % 10`.\n3. Вывести результат.\n\nПроверка: `1234 % 10` → `4`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\nn = int(input())\nprint(n % 10)\n```\n\nДля `1000` → `0`: последняя цифра действительно ноль.\n\nЧастая ошибка: `n // 10` отбрасывает последнюю цифру (`1234 // 10 = 123`) — это другая операция."
+        }
       ],
       "solutions": [
         {
@@ -106,7 +162,10 @@
       "number": 3,
       "slug": "integer-3-tens-digit",
       "difficulty": 2,
-      "tags": ["digits", "modulo"],
+      "tags": [
+        "digits",
+        "modulo"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
@@ -130,14 +189,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "1234\n", "expected_stdout": "3", "is_sample": true},
-        {"index": 2, "stdin": "987\n", "expected_stdout": "8"},
-        {"index": 3, "stdin": "1000\n", "expected_stdout": "0"}
+        {
+          "index": 1,
+          "stdin": "1234\n",
+          "expected_stdout": "3",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "987\n",
+          "expected_stdout": "8"
+        },
+        {
+          "index": 3,
+          "stdin": "1000\n",
+          "expected_stdout": "0"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Сначала избавьтесь от последней цифры, затем снова возьмите остаток."},
-        {"level": 2, "language": "ru", "text_md": "`(n // 10) % 10` — цифра десятков."},
-        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint((n // 10) % 10)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Цифра десятков — вторая справа. Чтобы до неё добраться, нужно сначала убрать последнюю цифру, а потом посмотреть на новую последнюю.\n\nДва действия подряд: отбросить, затем взять остаток."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `n`.\n2. Убрать последнюю цифру: `n // 10`.\n3. У нового числа взять последнюю цифру: `% 10`.\n4. Вывести результат.\n\nПроверка: `1234 // 10 = 123`, затем `123 % 10 = 3`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\nn = int(input())\nprint((n // 10) % 10)\n```\n\nСкобки делают порядок действий явным. Для `1000` → `100`, затем `0`.\n\nЧастая ошибка: `n % 10` — это последняя цифра, а не десятки."
+        }
       ],
       "solutions": [
         {
@@ -152,7 +236,9 @@
       "number": 4,
       "slug": "integer-4-reverse-two-digit",
       "difficulty": 2,
-      "tags": ["digits"],
+      "tags": [
+        "digits"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
@@ -176,14 +262,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "34\n", "expected_stdout": "43", "is_sample": true},
-        {"index": 2, "stdin": "10\n", "expected_stdout": "1"},
-        {"index": 3, "stdin": "99\n", "expected_stdout": "99"}
+        {
+          "index": 1,
+          "stdin": "34\n",
+          "expected_stdout": "43",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "10\n",
+          "expected_stdout": "1"
+        },
+        {
+          "index": 3,
+          "stdin": "99\n",
+          "expected_stdout": "99"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Разбейте число на цифры десятков и единиц."},
-        {"level": 2, "language": "ru", "text_md": "Новое число: `единицы * 10 + десятки`."},
-        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\ntens, ones = divmod(n, 10)\nprint(ones * 10 + tens)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Двузначное число — это `десятки * 10 + единицы`. Чтобы переставить цифры, нужно достать обе, а потом собрать число в обратном порядке.\n\nСначала определите, как получить каждую цифру по отдельности."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `n`.\n2. Единицы: `n % 10`.\n3. Десятки: `n // 10`.\n4. Собрать новое число: `единицы * 10 + десятки`.\n5. Вывести его.\n\n`divmod(n, 10)` возвращает обе цифры сразу: `divmod(34, 10)` → `(3, 4)`."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\nn = int(input())\ntens, ones = divmod(n, 10)\nprint(ones * 10 + tens)\n```\n\nДля `34` → `tens=3`, `ones=4` → `4 * 10 + 3 = 43`.\nДля `10` → `tens=1`, `ones=0` → `0 * 10 + 1 = 1`: ведущий ноль не печатается, ожидаемый ответ — `1`.\n\nЧастая ошибка: `str(ones) + str(tens)` — получается строка и лишний ноль в случае `10`."
+        }
       ],
       "solutions": [
         {
@@ -198,7 +309,10 @@
       "number": 5,
       "slug": "integer-5-sum-digits-three",
       "difficulty": 2,
-      "tags": ["digits", "sum"],
+      "tags": [
+        "digits",
+        "sum"
+      ],
       "time_limit_ms": 2000,
       "memory_mb": 256,
       "source": "Собственная формулировка по мотивам задачника М. Э. Абрамяна, раздел Integer",
@@ -222,14 +336,39 @@
         }
       },
       "tests": [
-        {"index": 1, "stdin": "123\n", "expected_stdout": "6", "is_sample": true},
-        {"index": 2, "stdin": "999\n", "expected_stdout": "27"},
-        {"index": 3, "stdin": "100\n", "expected_stdout": "1"}
+        {
+          "index": 1,
+          "stdin": "123\n",
+          "expected_stdout": "6",
+          "is_sample": true
+        },
+        {
+          "index": 2,
+          "stdin": "999\n",
+          "expected_stdout": "27"
+        },
+        {
+          "index": 3,
+          "stdin": "100\n",
+          "expected_stdout": "1"
+        }
       ],
       "hints": [
-        {"level": 1, "language": "ru", "text_md": "Последовательно извлекайте цифры остатком от деления на 10."},
-        {"level": 2, "language": "ru", "text_md": "Можно сложить `n % 10`, `(n // 10) % 10` и `n // 100`."},
-        {"level": 3, "language": "ru", "text_md": "```python\nn = int(input())\nprint(n % 10 + (n // 10) % 10 + n // 100)\n```"}
+        {
+          "level": 1,
+          "language": "ru",
+          "text_md": "Трёхзначное число состоит из трёх цифр. Каждую можно достать своей комбинацией `//` и `%`.\n\nЗадача — получить три цифры по отдельности и сложить их."
+        },
+        {
+          "level": 2,
+          "language": "ru",
+          "text_md": "1. Прочитать `n`.\n2. Единицы: `n % 10`.\n3. Десятки: `(n // 10) % 10`.\n4. Сотни: `n // 100`.\n5. Сложить три значения и вывести.\n\nПроверка: `123` → 3, 2, 1 → 6."
+        },
+        {
+          "level": 3,
+          "language": "ru",
+          "text_md": "```python\nn = int(input())\nhundreds = n // 100\ntens = (n // 10) % 10\nones = n % 10\nprint(hundreds + tens + ones)\n```\n\nДля `999` → 9 + 9 + 9 = 27; для `100` → 1 + 0 + 0 = 1.\n\nЧастая ошибка: `sum(n)` — число не итерируется, а `sum(str(n))` вообще не работает."
+        }
       ],
       "solutions": [
         {

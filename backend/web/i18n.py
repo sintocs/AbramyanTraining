@@ -101,7 +101,7 @@ _STRINGS: Final[dict[str, tuple[str, str]]] = {
     "task.hints": ("Подсказки", "Hints"),
     "task.hint_idea": ("Идея", "Idea"),
     "task.hint_algorithm": ("Алгоритм", "Algorithm"),
-    "task.hint_pseudocode": ("Псевдокод", "Pseudocode"),
+    "task.hint_walkthrough": ("Разбор", "Walkthrough"),
     "task.hint_locked": ("Откройте подсказку, если застряли", "Open the hint if you are stuck"),
     "task.solution": ("Решение", "Solution"),
     "task.reference_solution": ("Эталонное решение", "Reference solution"),

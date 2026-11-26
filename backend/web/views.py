@@ -139,7 +139,7 @@ def _hints_for(task: Task, lang: str) -> list[dict[str, Any]]:
     labels = {
         1: tr("task.hint_idea", lang),
         2: tr("task.hint_algorithm", lang),
-        3: tr("task.hint_pseudocode", lang),
+        3: tr("task.hint_walkthrough", lang),
     }
     return [
         {"level": h.level, "label": labels.get(h.level, str(h.level)), "text": h.text_md}

@@ -45,7 +45,7 @@ LANG = "ru"
 _DEMO_LABELS = {
     1: "task.hint_idea",
     2: "task.hint_algorithm",
-    3: "task.hint_pseudocode",
+    3: "task.hint_walkthrough",
 }
 
 
