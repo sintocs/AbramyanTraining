@@ -154,10 +154,15 @@
     <section class="space-y-4" :class="tab === 'statement' && 'hidden lg:block'">
       <form id="solution-form"
             data-task-slug="{{ task.slug }}"
-            hx-post="{% url 'web:run' task.slug %}"
-            hx-target="#results"
-            hx-swap="innerHTML"
-            hx-indicator="#run-indicator"
+            {% if STATIC_DEMO %}
+              data-static-runner
+              data-time-limit="{{ static_time_limit_ms }}"
+            {% else %}
+              hx-post="{% url 'web:run' task.slug %}"
+              hx-target="#results"
+              hx-swap="innerHTML"
+              hx-indicator="#run-indicator"
+            {% endif %}
             class="card overflow-hidden"
             :class="tab === 'results' && 'hidden lg:block'">
         <div class="flex items-center justify-between gap-2 border-b border-line px-4 py-2.5">
@@ -179,10 +184,14 @@
             {% tr "task.run" %} <span class="kbd">Ctrl ↵</span>
           </button>
           <button type="button" class="btn" data-save-draft
-                  hx-post="{% url 'web:draft' task.slug %}"
-                  hx-include="#code"
-                  hx-target="#draft-status"
-                  hx-swap="innerHTML">
+                  {% if STATIC_DEMO %}
+                    data-static-save
+                  {% else %}
+                    hx-post="{% url 'web:draft' task.slug %}"
+                    hx-include="#code"
+                    hx-target="#draft-status"
+                    hx-swap="innerHTML"
+                  {% endif %}>
             {% tr "common.save" %} <span class="kbd">Ctrl S</span>
           </button>
           <span id="draft-status" class="text-xs text-muted" role="status" aria-live="polite"></span>
@@ -196,6 +205,11 @@
         <div id="results" class="card p-4" aria-live="polite">
           {% if last_submission %}
             {% include "web/partials/result.html" with submission=last_submission rows=last_rows diagnosis=last_diagnosis %}
+          {% elif STATIC_DEMO %}
+            <p class="text-sm text-muted">
+              Нажмите «Запустить» — код выполнится в браузере. Первый запуск
+              скачивает Python (около 10 МБ), дальше проверка идёт мгновенно.
+            </p>
           {% else %}
             <p class="text-sm text-muted">{% tr "task.no_results" %}</p>
           {% endif %}
@@ -230,5 +244,9 @@
 {% endblock %}
 
 {% block scripts %}
+{% if STATIC_DEMO %}
+  {{ static_tests|json_script:"task-tests" }}
+  <script type="module" src="{% static 'js/static-demo.js' %}"></script>
+{% endif %}
 <script type="module" src="{% static 'js/editor.js' %}"></script>
 {% endblock %}

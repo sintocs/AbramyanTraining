@@ -37,14 +37,18 @@
            class="nav-link {% if request.resolver_match.url_name == 'catalog' or request.resolver_match.url_name == 'task' %}nav-link-active{% endif %}">
           {% tr "nav.catalog" %}
         </a>
-        <a href="{% url 'web:dashboard' %}"
-           class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}nav-link-active{% endif %}">
-          {% tr "nav.dashboard" %}
-        </a>
+        {% if not STATIC_DEMO %}
+          <a href="{% url 'web:dashboard' %}"
+             class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}nav-link-active{% endif %}">
+            {% tr "nav.dashboard" %}
+          </a>
+        {% endif %}
       </nav>
 
       <div class="ml-auto flex items-center gap-1.5">
-        {% if IS_GUEST %}
+        {% if STATIC_DEMO %}
+          <span class="badge badge-info" title="Проверка кода идёт в браузере">демо</span>
+        {% elif IS_GUEST %}
           <a href="{% url 'accounts:register' %}" class="hidden text-xs text-muted hover:text-fg sm:inline">
             {% tr "nav.guest_badge" %}
           </a>
@@ -57,16 +61,18 @@
           </form>
         {% endif %}
 
-        <form method="post" action="{% url 'set_language' %}" class="inline">
-          {% csrf_token %}
-          <input type="hidden" name="next" value="{{ request.get_full_path }}">
-          <label class="sr-only" for="lang-select">{% tr "nav.language" %}</label>
-          <select id="lang-select" name="language" class="select !w-auto !px-2 !py-1 text-xs"
-                  onchange="this.form.submit()">
-            <option value="ru" {% if LANG == "ru" %}selected{% endif %}>RU</option>
-            <option value="en" {% if LANG == "en" %}selected{% endif %}>EN</option>
-          </select>
-        </form>
+        {% if not STATIC_DEMO %}
+          <form method="post" action="{% url 'set_language' %}" class="inline">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <label class="sr-only" for="lang-select">{% tr "nav.language" %}</label>
+            <select id="lang-select" name="language" class="select !w-auto !px-2 !py-1 text-xs"
+                    onchange="this.form.submit()">
+              <option value="ru" {% if LANG == "ru" %}selected{% endif %}>RU</option>
+              <option value="en" {% if LANG == "en" %}selected{% endif %}>EN</option>
+            </select>
+          </form>
+        {% endif %}
 
         <button type="button" class="btn btn-ghost btn-sm" data-theme-toggle
                 aria-label="{% tr 'nav.theme' %}" title="{% tr 'nav.theme' %}">
@@ -83,6 +89,17 @@
       </div>
     </div>
   </header>
+
+  {% if STATIC_DEMO %}
+    <div class="border-b border-line bg-surface-2/60">
+      <div class="container-page flex flex-wrap items-center gap-x-2 gap-y-1 py-2 text-xs text-muted">
+        <span class="font-medium text-fg">Статическое демо</span>
+        <span aria-hidden="true">·</span>
+        <span>код проверяется прямо в браузере через Pyodide (Python 3.12), без сервера и регистрации.</span>
+        <a class="link ml-auto" href="index.html">На главную</a>
+      </div>
+    </div>
+  {% endif %}
 
   {% if messages %}
     <div class="container-page mt-4 space-y-2" role="status" aria-live="polite">

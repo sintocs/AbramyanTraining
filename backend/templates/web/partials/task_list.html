@@ -2,7 +2,13 @@
 {% if tasks %}
   <ul class="divide-y divide-line overflow-hidden rounded-xl2 border border-line bg-surface">
     {% for task in tasks %}
-      <li>
+      <li data-task-row
+          data-slug="{{ task.slug }}"
+          data-section="{{ task.section.slug }}"
+          data-difficulty="{{ task.difficulty }}"
+          data-number="{{ task.number }}"
+          data-created="{{ task.created_at|date:'U' }}"
+          data-title="{{ task.display_title }}">
         <a href="{{ task.get_absolute_url }}"
            class="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2">
           <span class="w-14 shrink-0 font-mono text-xs text-muted">

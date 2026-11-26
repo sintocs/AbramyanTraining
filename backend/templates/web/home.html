@@ -8,7 +8,11 @@
     <div>
       <p class="mb-3 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-xs text-muted">
         <span class="h-1.5 w-1.5 rounded-full bg-ok"></span>
-        Python 3.12 · автопроверка в песочнице
+        {% if STATIC_DEMO %}
+          Python 3.12 · проверка прямо в браузере
+        {% else %}
+          Python 3.12 · автопроверка в песочнице
+        {% endif %}
       </p>
       <h1 class="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl lg:text-5xl">
         От чтения задач —<br class="hidden sm:block">
@@ -20,8 +24,10 @@
       </p>
       <div class="mt-6 flex flex-wrap items-center gap-3">
         <a href="{% url 'web:catalog' %}" class="btn btn-primary">{% tr "nav.catalog" %} →</a>
-        <a href="{% url 'web:dashboard' %}" class="btn">{% tr "nav.dashboard" %}</a>
-        {% if IS_GUEST %}
+        {% if not STATIC_DEMO %}
+          <a href="{% url 'web:dashboard' %}" class="btn">{% tr "nav.dashboard" %}</a>
+        {% endif %}
+        {% if IS_GUEST and not STATIC_DEMO %}
           <span class="text-xs text-muted">{% tr "auth.guest_note" %}</span>
         {% endif %}
       </div>

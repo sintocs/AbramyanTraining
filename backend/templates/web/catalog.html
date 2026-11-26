@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load ui %}
+{% load static ui %}
 {% block title %}{% tr "catalog.title" %} — {{ APP_NAME }}{% endblock %}
 
 {% block content %}
@@ -10,7 +10,7 @@
       <p class="mt-1 text-sm text-muted">{% tr "catalog.subtitle" %}</p>
     </div>
     <p class="text-sm text-muted" aria-live="polite">
-      {% tr "catalog.found" %}: <span class="font-medium text-fg">{{ total }}</span>
+      {% tr "catalog.found" %}: <span id="task-count" class="font-medium text-fg">{{ total }}</span>
     </p>
   </div>
 
@@ -38,13 +38,17 @@
 
     <section aria-label="{% tr 'catalog.title' %}">
       <form id="filters"
-            hx-get="{% url 'web:catalog' %}"
-            hx-target="#task-list"
-            hx-swap="innerHTML"
-            hx-push-url="true"
-            hx-trigger="change, keyup changed delay:350ms from:#q"
             class="card sticky top-16 z-20 flex flex-wrap items-end gap-2 p-3"
-            role="search">
+            role="search"
+            {% if STATIC_DEMO %}
+              data-static-filters
+            {% else %}
+              hx-get="{% url 'web:catalog' %}"
+              hx-target="#task-list"
+              hx-swap="innerHTML"
+              hx-push-url="true"
+              hx-trigger="change, keyup changed delay:350ms from:#q"
+            {% endif %}>
         <div class="min-w-[14rem] flex-1">
           <label class="label" for="q">{% tr "common.search" %}</label>
           <input id="q" type="search" name="q" value="{{ filters.search }}"
@@ -64,14 +68,16 @@
           </select>
         </div>
 
-        <div class="w-40">
-          <label class="label" for="status">{% tr "common.status" %}</label>
-          <select id="status" name="status" class="select">
-            {% for value, label in statuses %}
-              <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
-            {% endfor %}
-          </select>
-        </div>
+        {% if not STATIC_DEMO %}
+          <div class="w-40">
+            <label class="label" for="status">{% tr "common.status" %}</label>
+            <select id="status" name="status" class="select">
+              {% for value, label in statuses %}
+                <option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        {% endif %}
 
         <div class="w-40">
           <label class="label" for="sort">{% tr "catalog.sort" %}</label>
@@ -96,4 +102,10 @@
     </section>
   </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
+{% if STATIC_DEMO %}
+  <script type="module" src="{% static 'js/static-demo.js' %}"></script>
+{% endif %}
 {% endblock %}

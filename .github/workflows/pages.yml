@@ -1,0 +1,65 @@
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Статическая сборка
+    runs-on: ubuntu-latest
+    env:
+      DJANGO_SETTINGS_MODULE: config.settings
+      SECRET_KEY: pages-build-only-not-a-secret
+      DEBUG: "0"
+      DATABASE_URL: ""
+      RUNNER_MODE: sync
+      PYTHONPATH: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Зависимости
+        run: uv sync --frozen --extra dev
+
+      - name: База и демо-контент
+        run: |
+          uv run python backend/manage.py migrate --noinput
+          uv run python backend/manage.py seed_demo --no-user
+
+      - name: Статические страницы
+        run: uv run python backend/manage.py build_static --output site
+
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    name: Публикация
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

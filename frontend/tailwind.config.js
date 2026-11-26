@@ -1,6 +1,11 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ["../backend/templates/**/*.html", "../backend/**/*.py"],
+  content: [
+    "../backend/templates/**/*.html",
+    "../backend/**/*.py",
+    "../backend/static/js/static-demo.js",
+    "../backend/static/js/editor.js",
+  ],
   darkMode: ["selector", '[data-theme="dark"]'],
   theme: {
     extend: {

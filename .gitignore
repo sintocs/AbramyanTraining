@@ -23,6 +23,10 @@ test-results/
 # Frontend
 frontend/node_modules/
 
+# Статическая сборка для GitHub Pages
+site/
+site-demo-check.png
+
 # Секреты и окружение
 .env
 .env.local
